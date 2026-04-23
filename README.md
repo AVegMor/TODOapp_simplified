@@ -89,7 +89,7 @@ mvn test
 
 ## Build Docker
 ```bash
-docker build -t your-dockerhub-user/todoapp:latest .
+docker build -t your-dockerhub-user/todoapp_simplified:latest .
 ```
 
 ## GitHub Actions y Docker Hub

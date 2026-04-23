@@ -23,16 +23,12 @@ jobs:
       - name: Test with Maven
         run: mvn --batch-mode test
 
-      - name: Docker metadata
-        id: meta
-        run: echo "sha_short=$(git rev-parse --short HEAD)" >> "$GITHUB_OUTPUT"
-
-      - name: Build Docker image
+      - name: Build Docker image (solo build, sin push)
         uses: docker/build-push-action@v7
         with:
           context: .
           push: false
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/todoapp:latest,${{ secrets.DOCKERHUB_USERNAME }}/todoapp:${{ steps.meta.outputs.sha_short }}
+          tags: todoapp_simplified:ci
 
   push-image:
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -57,4 +53,4 @@ jobs:
         with:
           context: .
           push: true
-          tags: ${{ secrets.DOCKERHUB_USERNAME }}/todoapp:latest,${{ secrets.DOCKERHUB_USERNAME }}/todoapp:${{ steps.meta.outputs.sha_short }}
+          tags: ${{ secrets.DOCKERHUB_USERNAME }}/todoapp_simplified:latest,${{ secrets.DOCKERHUB_USERNAME }}/todoapp_simplified:${{ steps.meta.outputs.sha_short }}
