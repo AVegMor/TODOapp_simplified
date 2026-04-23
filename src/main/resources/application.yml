@@ -1,0 +1,35 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: todoapp
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/todoapp}
+    username: ${SPRING_DATASOURCE_USERNAME:todo}
+    password: ${SPRING_DATASOURCE_PASSWORD:todo}
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:db/schema.sql
+      data-locations: classpath:db/data.sql
+
+logging:
+  level:
+    root: INFO
+
+---
+# Perfil "api": backend puro, sin servir el frontend estatico.
+# Activar con SPRING_PROFILES_ACTIVE=api
+# Uso tipico: probar la API desde Postman / curl sin que "/" devuelva el index.html.
+spring:
+  config:
+    activate:
+      on-profile: api
+  web:
+    resources:
+      add-mappings: false
